@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shikha Décor and Interior | Premier Interior Design Studio, Bengaluru</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Quattrocento:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rich-brown: #3E2522;
+  --medium-brown: #8C6E63;
+  --warm-tan: #D3A376;
+  --peach: #FFE0B2;
+  --cream: #FFF2DF;
+  --white: #FFFFFF;
+  --black: #0D0D0D;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+body{background:var(--cream);color:var(--medium-brown);font-family:'Quattrocento',Georgia,serif;font-size:16px;line-height:1.85;overflow-x:hidden;}
+@media(pointer:fine){body{cursor:none;}a,button,.project-card,.service-card,.chip,.process-card,.review-card,input,select,textarea{cursor:none;}}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{border:none;background:none;font-family:inherit;}
+input,select,textarea{font-family:inherit;}
+
+/* ─── INTRO OVERLAY ─── */
+#introOverlay{position:fixed;inset:0;z-index:9500;background:var(--cream);display:flex;align-items:center;justify-content:center;}
+#blueprintCanvas{position:absolute;inset:0;width:100%;height:100%;}
+#blueprintLabel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:8px;text-transform:uppercase;color:var(--warm-tan);opacity:0;transition:opacity 0.8s ease;}
+#blueprintLabel.show{opacity:1;}
+
+/* ─── CURTAINS ─── */
+.curtain{position:fixed;top:0;width:50vw;height:100vh;background:var(--rich-brown);z-index:9000;pointer-events:none;will-change:transform;}
+#curtainLeft{left:0;transform:translateX(-100%);}
+#curtainRight{right:0;transform:translateX(100%);}
+#curtainLeft.slide-in{transform:translateX(0);transition:transform 0.6s ease-in;}
+#curtainRight.slide-in{transform:translateX(0);transition:transform 0.6s ease-in;}
+#curtainLeft.slide-out{transform:translateX(-100%);transition:transform 1.4s cubic-bezier(.77,0,.18,1);}
+#curtainRight.slide-out{transform:translateX(100%);transition:transform 1.4s cubic-bezier(.77,0,.18,1);}
+
+/* ─── CUSTOM CURSOR ─── */
+#cursorDot{position:fixed;z-index:99999;width:7px;height:7px;border-radius:50%;background:var(--rich-brown);pointer-events:none;transform:translate(-50%,-50%);transition:transform 0.2s ease,opacity 0.2s ease;}
+#cursorRing{position:fixed;z-index:99998;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--warm-tan);pointer-events:none;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;transition:width 0.3s ease,height 0.3s ease,background 0.3s ease,border-color 0.3s ease,opacity 0.2s ease;}
+#cursorRing .view-text{font-family:'Oswald',sans-serif;font-weight:500;font-size:10px;letter-spacing:2px;color:var(--rich-brown);opacity:0;transition:opacity 0.2s ease;pointer-events:none;}
+#cursorDot.hovering{transform:translate(-50%,-50%) scale(0);}
+#cursorRing.hovering{width:54px;height:54px;background:rgba(211,163,118,0.12);border-color:transparent;}
+#cursorRing.view-hover{width:64px;height:64px;background:rgba(211,163,118,0.90);border:none;}
+#cursorRing.view-hover .view-text{opacity:1;}
+@media(pointer:coarse),(max-width:768px){#cursorDot,#cursorRing{display:none!important;}body,a,button,.project-card,.service-card,.chip,.process-card,.review-card,input,select,textarea{cursor:auto;}}
+
+/* ─── NAV ─── */
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:100;height:72px;background:rgba(62,37,34,0.72);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);border-bottom:1px solid rgba(211,163,118,0.20);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity 0.6s ease,background 0.3s ease,border-color 0.3s ease;}
+#navbar.visible{opacity:1;}
+#navbar.scrolled{background:rgba(62,37,34,0.92);border-bottom-color:rgba(211,163,118,0.35);}
+.nav-brand-line1{font-family:'Oswald',sans-serif;font-weight:600;font-size:20px;letter-spacing:8px;color:var(--warm-tan);line-height:1.1;}
+.nav-brand-line2{font-family:'Oswald',sans-serif;font-weight:200;font-size:10px;letter-spacing:5px;color:rgba(255,242,223,0.60);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{font-family:'Oswald',sans-serif;font-weight:500;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,242,223,0.80);position:relative;transition:color 0.3s ease;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--warm-tan);transition:width 0.3s ease;}
+.nav-links a:hover{color:var(--warm-tan);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rich-brown);background:var(--warm-tan);padding:11px 22px;border-radius:50px;box-shadow:3px 3px 0 rgba(62,37,34,0.30);transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.nav-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(62,37,34,0.35);}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--cream);transition:transform 0.3s ease,opacity 0.3s ease;transform-origin:center;}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(2.5px,2.5px);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(2.5px,-2.5px);}
+.mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(62,37,34,0.97);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity 0.4s ease;}
+.mobile-menu.open{opacity:1;pointer-events:auto;}
+.mobile-menu a{font-family:'Quattrocento',serif;font-weight:700;font-size:28px;color:var(--cream);transition:color 0.3s ease;}
+.mobile-menu a:hover{color:var(--warm-tan);}
+
+/* ─── HERO ─── */
+#hero{position:relative;width:100%;height:100vh;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#8C6E63 0%,#3E2522 40%,#5a3d38 100%);/* REPLACE WITH HERO PROJECT PHOTO */}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(62,37,34,0.82) 0%,rgba(62,37,34,0.45) 50%,rgba(62,37,34,0.10) 100%);}
+.hero-container{position:relative;z-index:2;padding:0 5vw;height:100vh;display:flex;align-items:center;justify-content:space-between;max-width:1440px;margin:0 auto;}
+.hero-content{display:flex;flex-direction:column;justify-content:center;max-width:680px;width:100%;}
+.hero-3d-logo{width:50%;height:80vh;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.6s ease;position:relative;z-index:3;perspective:1200px;}
+.hero-logo-circle{width:clamp(280px,30vw,420px);height:clamp(280px,30vw,420px);border-radius:50%;background:var(--white);box-shadow:inset 0px 4px 12px rgba(0,0,0,0.08), -15px -15px 35px rgba(255,255,255,0.9), 15px 15px 35px rgba(62,37,34,0.18), 0 0 0 8px rgba(255,242,223,0.6);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:float3D 6s ease-in-out infinite;transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);transform-style:preserve-3d;cursor:none;}
+.hero-logo-circle:hover{transform:scale(1.05) rotateY(-15deg) rotateX(10deg);}
+.hero-logo-img{width:110%;height:110%;object-fit:contain;transform:translateZ(20px);transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);}
+.hero-logo-circle:hover .hero-logo-img{transform:translateZ(45px) scale(1.08);}
+@keyframes float3D{0%,100%{transform:translateY(0) rotateY(0deg);}50%{transform:translateY(-12px) rotateY(6deg);}}
+.hero-eyebrow{font-family:'Oswald',sans-serif;font-weight:400;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--warm-tan);margin-bottom:20px;opacity:0;}
+#heroHeadline{font-family:'Quattrocento',serif;font-weight:700;font-size:clamp(52px,8vw,110px);color:var(--cream);line-height:1.02;margin-bottom:24px;min-height:1.1em;}
+.hero-subtext{font-family:'Quattrocento',serif;font-weight:400;font-size:17px;color:rgba(255,242,223,0.78);line-height:1.85;max-width:480px;margin-bottom:40px;opacity:0;}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;opacity:0;}
+.btn-filled{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--rich-brown);background:var(--warm-tan);padding:16px 34px;border-radius:50px;box-shadow:4px 4px 0 rgba(62,37,34,0.35);transition:transform 0.3s ease,box-shadow 0.3s ease;display:inline-block;}
+.btn-filled:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(62,37,34,0.40);}
+.btn-outline{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--cream);background:transparent;border:2px solid rgba(255,242,223,0.65);padding:16px 34px;border-radius:50px;transition:background 0.3s ease;display:inline-block;}
+.btn-outline:hover{background:rgba(255,242,223,0.12);}
+.scroll-indicator{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;text-align:center;opacity:0;}
+.scroll-indicator .chevron{color:var(--warm-tan);font-size:20px;animation:scrollBounce 1.5s infinite;}
+.scroll-indicator .scroll-text{font-family:'Oswald',sans-serif;font-weight:300;font-size:10px;letter-spacing:5px;color:rgba(255,242,223,0.45);margin-top:4px;}
+@keyframes scrollBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ─── SECTION COMMON ─── */
+section{scroll-margin-top:72px;}
+.section-header{text-align:center;margin-bottom:56px;}
+.section-eyebrow{font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--warm-tan);margin-bottom:14px;}
+.section-title{font-family:'Quattrocento',serif;font-weight:700;font-size:clamp(34px,5vw,62px);line-height:1.1;}
+.section-title.light-bg{color:var(--rich-brown);}
+.section-title.dark-bg{color:var(--cream);}
+
+/* ─── STATS BAR ─── */
+#stats{background:var(--rich-brown);padding:40px 5vw;display:flex;justify-content:center;gap:clamp(40px,8vw,100px);flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-number{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(42px,5.5vw,62px);color:var(--warm-tan);line-height:1.1;}
+.stat-label{font-family:'Oswald',sans-serif;font-weight:300;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,242,223,0.60);margin-top:6px;}
+
+/* ─── PORTFOLIO ─── */
+#portfolio{background:var(--white);padding:120px 5vw;max-width:1440px;margin:0 auto;}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:56px;}
+.chip{font-family:'Oswald',sans-serif;font-weight:500;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rich-brown);background:var(--cream);border:1px solid var(--peach);padding:9px 22px;border-radius:50px;transition:all 0.3s ease;box-shadow:none;}
+.chip.active{background:var(--rich-brown);color:var(--cream);border-color:var(--rich-brown);box-shadow:3px 3px 0 var(--warm-tan);}
+.chip:hover:not(.active){background:var(--peach);border-color:var(--warm-tan);}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.project-card{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/3;cursor:pointer;transition:opacity 0.4s ease,transform 0.4s ease;}
+.project-card.featured{grid-column:span 2;aspect-ratio:16/9;}
+.project-card.hidden{opacity:0;transform:scale(0.96);pointer-events:none;}
+.card-bg{position:absolute;inset:0;transition:transform 0.7s ease;}
+.project-card:hover .card-bg{transform:scale(1.07);}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(62,37,34,0.92) 0%,rgba(62,37,34,0.40) 45%,transparent 100%);}
+.card-content{position:absolute;bottom:0;left:0;right:0;padding:24px;z-index:2;}
+.card-badge{font-family:'Oswald',sans-serif;font-weight:400;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--warm-tan);background:rgba(62,37,34,0.50);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(211,163,118,0.30);padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:10px;}
+.card-title{font-family:'Quattrocento',serif;font-weight:700;font-size:clamp(18px,2.2vw,26px);color:var(--cream);margin-bottom:4px;}
+.card-location{font-family:'Oswald',sans-serif;font-weight:300;font-size:12px;letter-spacing:2px;color:rgba(255,242,223,0.65);}
+.card-arrow{position:absolute;bottom:24px;right:24px;width:42px;height:42px;border-radius:50%;background:var(--warm-tan);color:var(--rich-brown);display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2;opacity:0;transform:scale(0.7);transition:opacity 0.3s cubic-bezier(.34,1.56,.64,1),transform 0.3s cubic-bezier(.34,1.56,.64,1);}
+.project-card:hover .card-arrow{opacity:1;transform:scale(1);}
+
+/* ─── SERVICES ─── */
+#services{background:var(--cream);padding:120px 5vw;max-width:1320px;margin:0 auto;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.service-card{background:rgba(255,255,255,0.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,0.70);box-shadow:0 8px 40px rgba(62,37,34,0.10),inset 0 1px 0 rgba(255,255,255,0.80);border-radius:20px;padding:36px 30px;transition:all 0.4s cubic-bezier(.4,0,.2,1);}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(62,37,34,0.14);border-color:rgba(211,163,118,0.55);}
+.service-icon{width:56px;height:56px;border-radius:50%;background:rgba(211,163,118,0.15);border:1px solid rgba(211,163,118,0.30);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:24px;}
+.service-card h3{font-family:'Quattrocento',serif;font-weight:700;font-size:20px;color:var(--rich-brown);margin-bottom:10px;}
+.service-card p{font-family:'Quattrocento',serif;font-weight:400;font-size:15px;color:var(--medium-brown);line-height:1.8;}
+
+/* ─── ABOUT ─── */
+#about{background:var(--white);padding:120px 5vw;max-width:1320px;margin:0 auto;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.about-text p{font-family:'Quattrocento',serif;font-weight:400;font-size:16px;color:var(--medium-brown);line-height:1.85;margin-bottom:18px;}
+.about-text p:last-of-type{margin-bottom:0;}
+.about-signature{font-family:'Quattrocento',serif;font-weight:400;font-style:italic;font-size:15px;color:var(--warm-tan);margin-top:32px;}
+.about-chips{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap;}
+.about-chip{background:rgba(255,255,255,0.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,0.70);box-shadow:0 8px 40px rgba(62,37,34,0.10),inset 0 1px 0 rgba(255,255,255,0.80);border-radius:14px;padding:16px 24px;text-align:center;}
+.about-chip-num{font-family:'Oswald',sans-serif;font-weight:600;font-size:28px;color:var(--warm-tan);line-height:1;}
+.about-chip-label{font-family:'Oswald',sans-serif;font-weight:300;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--medium-brown);margin-top:4px;}
+.about-image-wrapper{position:relative;width:100%;aspect-ratio:3/4;border-radius:20px;overflow:visible;}
+.about-image-placeholder{width:100%;height:100%;border-radius:20px;background:linear-gradient(160deg,var(--peach),var(--warm-tan));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:'Oswald',sans-serif;font-weight:400;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--medium-brown);opacity:0.7;/* ADD DESIGNER OR PROJECT PHOTO */}
+.about-image-placeholder span{border:1.5px dashed rgba(140,110,99,0.25);padding:8px 20px;border-radius:8px;}
+.about-floating-badge{position:absolute;bottom:-20px;left:-20px;background:rgba(255,255,255,0.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,0.70);box-shadow:0 8px 40px rgba(62,37,34,0.10),inset 0 1px 0 rgba(255,255,255,0.80);border-radius:20px;padding:20px 24px;z-index:2;}
+.about-floating-badge .badge-line1{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:4px;color:var(--warm-tan);}
+.about-floating-badge .badge-line2{font-family:'Oswald',sans-serif;font-weight:300;font-size:10px;letter-spacing:5px;color:var(--medium-brown);margin-top:2px;}
+
+/* ─── PROCESS ─── */
+#process{background:var(--peach);padding:120px 5vw;max-width:1320px;margin:0 auto;}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;}
+.process-card{background:rgba(255,255,255,0.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,0.70);box-shadow:0 8px 40px rgba(62,37,34,0.10),inset 0 1px 0 rgba(255,255,255,0.80);border-radius:20px;padding:36px 28px;text-align:center;position:relative;}
+.process-step-num{width:52px;height:52px;border-radius:50%;background:var(--rich-brown);font-family:'Oswald',sans-serif;font-weight:600;font-size:20px;color:var(--cream);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.process-card h3{font-family:'Quattrocento',serif;font-weight:700;font-size:19px;color:var(--rich-brown);margin-bottom:10px;}
+.process-card p{font-family:'Quattrocento',serif;font-weight:400;font-size:14px;color:var(--medium-brown);line-height:1.8;}
+.process-arrow{position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--warm-tan);font-size:20px;opacity:0.45;z-index:2;}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--rich-brown);padding:120px 5vw;max-width:1320px;margin:0 auto;}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.review-card{background:rgba(62,37,34,0.35);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(211,163,118,0.22);box-shadow:0 8px 32px rgba(0,0,0,0.25);border-radius:20px;padding:36px 32px;position:relative;overflow:hidden;}
+.review-stars{color:var(--warm-tan);font-size:18px;letter-spacing:4px;margin-bottom:20px;}
+.review-quote-mark{position:absolute;top:16px;left:24px;font-family:'Quattrocento',serif;font-size:48px;color:var(--warm-tan);opacity:0.4;line-height:1;}
+.review-card blockquote{font-family:'Quattrocento',serif;font-weight:400;font-style:italic;font-size:16px;color:rgba(255,242,223,0.85);line-height:1.9;margin-bottom:28px;padding-top:28px;}
+.review-author{display:flex;align-items:center;gap:14px;}
+.review-avatar{width:48px;height:48px;border-radius:50%;background:rgba(211,163,118,0.20);border:1.5px solid rgba(211,163,118,0.35);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:500;font-size:18px;color:var(--warm-tan);flex-shrink:0;}
+.review-author-info .review-name{font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;color:var(--cream);letter-spacing:1.5px;}
+.review-author-info .review-project{font-family:'Oswald',sans-serif;font-weight:300;font-size:11px;letter-spacing:2px;color:var(--warm-tan);margin-top:2px;}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--cream);padding:120px 5vw;max-width:1320px;margin:0 auto;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;}
+.contact-info-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+.contact-icon{width:44px;height:44px;border-radius:50%;background:rgba(211,163,118,0.12);border:1px solid rgba(211,163,118,0.25);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.contact-info-label{font-family:'Oswald',sans-serif;font-weight:500;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--warm-tan);margin-bottom:2px;}
+.contact-info-value{font-family:'Quattrocento',serif;font-weight:400;font-size:15px;color:var(--rich-brown);line-height:1.5;}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:#25D366;color:white;padding:14px 28px;border-radius:50px;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;text-transform:uppercase;box-shadow:0 4px 20px rgba(37,211,102,0.35);transition:box-shadow 0.3s ease;animation:waPulse 2.5s ease infinite;}
+.wa-btn:hover{box-shadow:0 6px 28px rgba(37,211,102,0.5);}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 30px rgba(37,211,102,.65),0 0 0 10px rgba(37,211,102,0.08);}}
+.contact-form-card{background:rgba(255,255,255,0.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,0.70);box-shadow:0 8px 40px rgba(62,37,34,0.10),inset 0 1px 0 rgba(255,255,255,0.80);border-radius:20px;padding:44px 40px;}
+.contact-form-card h3{font-family:'Quattrocento',serif;font-weight:700;font-size:22px;color:var(--rich-brown);margin-bottom:28px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--warm-tan);margin-bottom:7px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;border-radius:12px;border:1.5px solid var(--peach);background:rgba(255,255,255,0.75);font-family:'Quattrocento',serif;font-weight:400;font-size:15px;color:var(--rich-brown);outline:none;transition:border-color 0.25s ease,box-shadow 0.25s ease;-webkit-appearance:none;appearance:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--warm-tan);box-shadow:0 0 0 3px rgba(211,163,118,0.15);}
+.form-group textarea{resize:none;}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238C6E63' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;}
+.form-submit{width:100%;padding:16px;background:var(--rich-brown);color:var(--cream);border-radius:50px;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:3px;text-transform:uppercase;box-shadow:4px 4px 0 var(--warm-tan);transition:transform 0.3s ease,box-shadow 0.3s ease;margin-top:8px;}
+.form-submit:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--warm-tan);}
+.form-success{text-align:center;padding:40px 20px;}
+.form-success p{font-family:'Quattrocento',serif;font-weight:400;font-size:18px;color:var(--warm-tan);line-height:1.7;}
+
+/* ─── FOOTER ─── */
+#footer{background:var(--black);padding:72px 5vw 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;}
+.footer-brand-line1{font-family:'Oswald',sans-serif;font-weight:600;font-size:24px;letter-spacing:8px;color:var(--warm-tan);}
+.footer-brand-line2{font-family:'Oswald',sans-serif;font-weight:200;font-size:11px;letter-spacing:5px;color:rgba(255,242,223,0.50);margin-bottom:18px;}
+.footer-tagline{font-family:'Quattrocento',serif;font-weight:400;font-style:italic;font-size:14px;color:rgba(255,242,223,0.45);margin-bottom:24px;}
+.footer-socials{display:flex;gap:10px;}
+.footer-social{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:rgba(255,242,223,0.55);font-size:15px;transition:border-color 0.25s ease,color 0.25s ease,background 0.25s ease;}
+.footer-social:hover{border-color:var(--warm-tan);color:var(--warm-tan);background:rgba(211,163,118,0.08);}
+.footer-col-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--warm-tan);margin-bottom:18px;}
+.footer-col a{display:block;font-family:'Quattrocento',serif;font-weight:400;font-size:14px;color:rgba(255,242,223,0.50);margin-bottom:10px;transition:color 0.25s ease;}
+.footer-col a:hover{color:var(--warm-tan);}
+.footer-col p{font-family:'Quattrocento',serif;font-weight:400;font-size:14px;color:rgba(255,242,223,0.50);margin-bottom:10px;line-height:1.6;}
+.footer-bottom{margin-top:48px;border-top:1px solid rgba(211,163,118,0.14);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom span{font-family:'Oswald',sans-serif;font-weight:300;font-size:11px;letter-spacing:2px;color:rgba(255,242,223,0.28);}
+
+/* ─── WHATSAPP FLOAT ─── */
+.wa-float{display:none;position:fixed;bottom:24px;right:20px;z-index:600;width:58px;height:58px;border-radius:50%;background:#25D366;color:white;font-size:26px;border:none;box-shadow:0 4px 20px rgba(37,211,102,0.45);animation:waPulse 2.5s ease infinite;align-items:center;justify-content:center;}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 0.9s cubic-bezier(.22,1,.36,1),transform 0.9s cubic-bezier(.22,1,.36,1);}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 0.9s cubic-bezier(.22,1,.36,1),transform 0.9s cubic-bezier(.22,1,.36,1);}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 0.9s cubic-bezier(.22,1,.36,1),transform 0.9s cubic-bezier(.22,1,.36,1);}
+.reveal.visible,.reveal-left.visible,.reveal-right.visible{opacity:1;transform:translate(0,0);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+  .process-grid{grid-template-columns:repeat(2,1fr);}
+  .process-arrow{display:none;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+.hero-container{flex-direction:column;justify-content:center;padding-top:100px;}
+  .hero-content{max-width:100%;text-align:center;align-items:center;}
+  .hero-subtext{margin-left:auto;margin-right:auto;}
+  .hero-3d-logo{width:100%;height:40vh;margin-top:32px;}
+  .hero-buttons{justify-content:center;}
+  .project-grid{grid-template-columns:1fr;}
+  .project-card.featured{grid-column:span 1;aspect-ratio:4/3;}
+  .services-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;gap:48px;}
+  .about-grid .about-text{order:2;}
+  .about-grid .about-image-wrapper{order:1;}
+  .about-floating-badge{bottom:-16px;left:-12px;padding:14px 18px;}
+  .testimonials-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .wa-float{display:flex;}
+  .footer-grid{grid-template-columns:1fr;gap:32px;}
+  #portfolio,#services,#about,#process,#testimonials,#contact{padding:80px 20px;}
+}
+@media(max-width:480px){
+  #portfolio,#services,#about,#process,#testimonials,#contact{padding:60px 16px;}
+  .process-grid{grid-template-columns:1fr;}
+/* ─── CHARACTER REVEAL ADDITIONS ─── */
+.char-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.char {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.8s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.section-title.visible .char {
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ INTRO OVERLAY ═══ -->
+<div id="introOverlay">
+  <canvas id="blueprintCanvas"></canvas>
+  <div id="blueprintLabel">YOUR DREAM SPACE</div>
+</div>
+
+<!-- ═══ CURTAINS ═══ -->
+<div class="curtain" id="curtainLeft"></div>
+<div class="curtain" id="curtainRight"></div>
+
+<!-- ═══ CUSTOM CURSOR ═══ -->
+<div id="cursorDot"></div>
+<div id="cursorRing"><span class="view-text">VIEW</span></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <div class="nav-brand-line1">SHIKHA</div>
+    <div class="nav-brand-line2">DÉCOR AND INTERIOR</div>
+  </div>
+  <div class="nav-links">
+    <a href="#portfolio">PORTFOLIO</a>
+    <a href="#services">SERVICES</a>
+    <a href="#about">ABOUT</a>
+    <a href="#process">PROCESS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">BOOK CONSULTATION</button>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#portfolio">PORTFOLIO</a>
+  <a href="#services">SERVICES</a>
+  <a href="#about">ABOUT</a>
+  <a href="#process">PROCESS</a>
+  <a href="#contact">CONTACT</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="1.png" alt="Shikha Decor Luxury Interior">
+  </div>
+  <div class="hero-overlay"></div>
+  
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="heroEyebrow">BENGALURU'S PREMIER INTERIOR STUDIO</div>
+      <h1 id="heroHeadline"></h1>
+      <p class="hero-subtext" id="heroSubtext">From concept to completion — we design homes, offices and commercial spaces that reflect who you truly are.</p>
+      <div class="hero-buttons" id="heroButtons">
+        <a href="#portfolio" class="btn-filled">EXPLORE OUR WORK</a>
+        <a href="#contact" class="btn-outline">BOOK FREE CONSULTATION</a>
+      </div>
+    </div>
+    
+<!-- 3D LOGO CONTAINER -->
+    <div class="hero-3d-logo" id="hero3DLogo">
+      <div class="hero-logo-circle">
+        <img src="logo.png" alt="Shikha Decor and Interior" class="hero-logo-img">
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" id="scrollIndicator">
+    <div class="chevron">↓</div>
+    <div class="scroll-text">SCROLL</div>
+  </div>
+</section>
+<!-- ═══ STATS BAR ═══ -->
+<section id="stats">
+  <div class="stat reveal">
+    <div class="stat-number" data-target="150" data-suffix="+">0</div>
+    <div class="stat-label">Projects Completed</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-number" data-target="8" data-suffix="+">0</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-number" data-target="100" data-suffix="%">0</div>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-number" data-target="2" data-suffix="">0</div>
+    <div class="stat-label">Cities Served</div>
+  </div>
+</section>
+
+<!-- ═══ PORTFOLIO ═══ -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">OUR WORK</div>
+    <h2 class="section-title light-bg">Transformations We've Created</h2>
+  </div>
+  <div class="chips reveal">
+    <button class="chip active" data-filter="all">ALL</button>
+    <button class="chip" data-filter="living-room">LIVING ROOM</button>
+    <button class="chip" data-filter="bedroom">BEDROOM</button>
+    <button class="chip" data-filter="kitchen">KITCHEN</button>
+    <button class="chip" data-filter="office">OFFICE</button>
+    <button class="chip" data-filter="furniture">FURNITURE</button>
+    <button class="chip" data-filter="bathroom">BATHROOM</button>
+  </div>
+  <div class="project-grid">
+    
+    <!-- 1. Featured Image: Wide Living Room/Stairs Shot -->
+    <div class="project-card featured reveal" data-category="living-room">
+      <div class="card-bg" style="background: url('6.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">LIVING ROOM</span>
+        <div class="card-title">Luxury Living & Staircase</div>
+        <div class="card-location">Marble Finish TV Unit</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+    
+    <!-- 2. Image 17: Open Plan Living Area -->
+    <div class="project-card reveal" data-category="living-room">
+      <div class="card-bg" style="background: url('17.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">LIVING ROOM</span>
+        <div class="card-title">Open Plan Living Area</div>
+        <div class="card-location">Gold Partition & TV Unit</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 3. Image 10: Kitchen -->
+    <div class="project-card reveal" data-category="kitchen">
+      <div class="card-bg" style="background: url('10.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">KITCHEN</span>
+        <div class="card-title">Premium Modular Kitchen</div>
+        <div class="card-location">Gloss Finish Cabinetry</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+    
+    <!-- 4. Image 3: Purple Art Bedroom -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('3.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Modern Master Bedroom</div>
+        <div class="card-location">Abstract Art & Tufted Bed</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 5. Image 20: Backlit Slat Headboard -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('20.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Contemporary Bedroom</div>
+        <div class="card-location">Backlit Vertical Slat Wall</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 6. Image 14: Grand Chandelier -->
+    <div class="project-card reveal" data-category="living-room">
+      <div class="card-bg" style="background: url('14.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">LIVING ROOM</span>
+        <div class="card-title">Grand Staircase Chandelier</div>
+        <div class="card-location">Crystal & Gold Lighting</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 7. Image 7: Blue & Gold Wardrobe -->
+    <div class="project-card reveal" data-category="furniture">
+      <div class="card-bg" style="background: url('7.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">FURNITURE</span>
+        <div class="card-title">Custom Sliding Wardrobe</div>
+        <div class="card-location">Blue & Gold Accents</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 8. Image 15: Modern Bath Vanity -->
+    <div class="project-card reveal" data-category="bathroom">
+      <div class="card-bg" style="background: url('15.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BATHROOM</span>
+        <div class="card-title">Modern Bath Vanity</div>
+        <div class="card-location">Marble Walls & Vessel Sink</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+    
+    <!-- 9. Image 9: Purple Wardrobe -->
+    <div class="project-card reveal" data-category="furniture">
+      <div class="card-bg" style="background: url('9.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">FURNITURE</span>
+        <div class="card-title">Bespoke Wall Wardrobe</div>
+        <div class="card-location">Matte Finish with Vanity</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+    
+    <!-- 10. Image 19: Minimalist Wall Paneling -->
+    <div class="project-card reveal" data-category="living-room">
+      <div class="card-bg" style="background: url('19.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">LIVING ROOM</span>
+        <div class="card-title">Minimalist Wall Molding</div>
+        <div class="card-location">Elegant Paneling & Sconces</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 11. Image 16: Over-bed Storage -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('16.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Smart Bedroom Storage</div>
+        <div class="card-location">Custom Over-bed Cabinetry</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+    
+    <!-- 12. Image 8: Blue Vanity -->
+    <div class="project-card reveal" data-category="furniture">
+      <div class="card-bg" style="background: url('8.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">FURNITURE</span>
+        <div class="card-title">Dressing Unit Design</div>
+        <div class="card-location">Space-Saving Vanity</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 13. Image 23: Pastel Wood Bedroom -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('23.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Pastel Wood Bedroom</div>
+        <div class="card-location">Mint Panels & Wardrobe</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+    
+    <!-- 14. Image 11: White Wardrobe -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('11.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Elegant Storage</div>
+        <div class="card-location">White & Rose Gold</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+    
+    <!-- 15. Image 22: Artistic Space Partition -->
+    <div class="project-card reveal" data-category="living-room">
+      <div class="card-bg" style="background: url('22.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">LIVING ROOM</span>
+        <div class="card-title">Artistic Space Partition</div>
+        <div class="card-location">Backlit Floral Cutouts</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 16. Image 13: Grey Bed & Art -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('13.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Cozy Guest Bedroom</div>
+        <div class="card-location">Scenic Wall Art</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 17. Image 18: Blue Vanity & Backlit Mirror -->
+    <div class="project-card reveal" data-category="furniture">
+      <div class="card-bg" style="background: url('18.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">FURNITURE</span>
+        <div class="card-title">Custom Dressing Table</div>
+        <div class="card-location">Blue Finish & Backlit Mirror</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 18. Image 21: Parisian Themed Bedroom -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('21.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Parisian Themed Bedroom</div>
+        <div class="card-location">Blue Tones & Artwork</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+<!-- 19. Image 24: Wood & White Modular Kitchen -->
+    <div class="project-card reveal" data-category="kitchen">
+      <div class="card-bg" style="background: url('24.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">KITCHEN</span>
+        <div class="card-title">Sleek Modular Kitchen</div>
+        <div class="card-location">White Gloss & Wood Finish</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+
+    <!-- 20. Image 25: Luxury Bedroom with Reflective Panels -->
+    <div class="project-card reveal" data-category="bedroom">
+      <div class="card-bg" style="background: url('25.png') center/cover no-repeat;"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-badge">BEDROOM</span>
+        <div class="card-title">Luxury Master Bedroom</div>
+        <div class="card-location">Reflective Panels & Wardrobe</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">WHAT WE OFFER</div>
+    <h2 class="section-title light-bg">Our Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">📐</div>
+      <h3>Space & Room Planning</h3>
+      <p>Comprehensive space planning, room planning, and interior architectural design to maximize your layout.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🍳</div>
+      <h3>Kitchen & Bath Design</h3>
+      <p>Expert kitchen and bathroom design, including custom cabinetry and hardware selection.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🛋️</div>
+      <h3>Living & Bedroom Design</h3>
+      <p>Bespoke living room, bedroom, dining room, and wardrobe design tailored to your lifestyle.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🪟</div>
+      <h3>Decor & Material Selection</h3>
+      <p>Curated home decor, appliance, flooring, custom art, and lighting design selection.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔨</div>
+      <h3>Refurbishment & Execution</h3>
+      <p>Complete refurbishment services, including interior painting, window design, and stone, brick & stucco design.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3>Interior Decorating</h3>
+      <p>End-to-end interior decorating services turning raw concepts into beautifully finished realities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal-left">
+      <div class="section-eyebrow">ABOUT US</div>
+      <h2 class="section-title light-bg" style="text-align:left;margin-bottom:24px;">Beauty With Purpose</h2>
+      <p>Shikha Décor and Interior was born from a simple belief — that every space has a story waiting to be told. Based in Bengaluru, we have spent years turning apartments, villas, and commercial spaces into environments people never want to leave.</p>
+      <p>From a single modular kitchen to a complete 3BHK interior — we bring the same attention to detail, the same respect for your budget, and the same passion for beauty to every project we touch.</p>
+      <div class="about-signature">— Shikha, Founder &amp; Principal Designer</div>
+      <div class="about-chips">
+        <div class="about-chip">
+          <div class="about-chip-num">150+</div>
+          <div class="about-chip-label">PROJECTS DONE</div>
+        </div>
+        <div class="about-chip">
+          <div class="about-chip-num">8+</div>
+          <div class="about-chip-label">YEARS EXPERIENCE</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="about-image-wrapper">
+        <div class="about-image-placeholder" style="background: url('2.png') center/cover no-repeat;"></div>
+        <div class="about-floating-badge">
+          <div class="badge-line1">SHIKHA DÉCOR</div>
+          <div class="badge-line2">BENGALURU</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">HOW WE WORK</div>
+    <h2 class="section-title light-bg">Your Journey With Us</h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-card reveal">
+      <div class="process-step-num">01</div>
+      <h3>Discovery</h3>
+      <p>We listen. We understand your lifestyle, taste, and budget.</p>
+      <span class="process-arrow">→</span>
+    </div>
+    <div class="process-card reveal">
+      <div class="process-step-num">02</div>
+      <h3>Design</h3>
+      <p>We create detailed 3D concepts, material boards, and layouts.</p>
+      <span class="process-arrow">→</span>
+    </div>
+    <div class="process-card reveal">
+      <div class="process-step-num">03</div>
+      <h3>Execution</h3>
+      <p>Our team brings the design to life — on time, on budget.</p>
+      <span class="process-arrow">→</span>
+    </div>
+    <div class="process-card reveal">
+      <div class="process-step-num">04</div>
+      <h3>Handover</h3>
+      <p>You walk into your dream space. We walk away knowing we delivered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">CLIENT LOVE • 4.6 ★ ON GOOGLE</div>
+    <h2 class="section-title dark-bg">What Our Clients Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="review-card reveal-left">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <blockquote>Shekha was fantastic! They understood our vision immediately and provided amazing 3D design. They completed the project on time and within our budget. The final output looks exactly like the design & with quality.</blockquote>
+      <div class="review-author">
+        <div class="review-avatar">MN</div>
+        <div class="review-author-info">
+          <div class="review-name">MRUTHYUNJAYA NEELAGAR</div>
+          <div class="review-project">GOOGLE REVIEW</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <blockquote>Thanks to Shikha Decor and interior team for executing better than their 3D designs. I am thoroughly impressed with their talent and dedication. The execution of their design vision was flawless, from conceptualisation to final touches.</blockquote>
+      <div class="review-author">
+        <div class="review-avatar">II</div>
+        <div class="review-author-info">
+          <div class="review-name">INDIAN INFOTECH</div>
+          <div class="review-project">GOOGLE REVIEW</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal-right">
+      <div class="review-quote-mark">"</div>
+      <div class="review-stars">★★★★★</div>
+      <blockquote>Amazing work . Thanks for making us understand each and every point . Helped us to give a perfect touch of interior to our home. You guys are so patience and so confidence on ur work. Thank you so much.</blockquote>
+      <div class="review-author">
+        <div class="review-avatar">SN</div>
+        <div class="review-author-info">
+          <div class="review-name">SNEHA NAIDU</div>
+          <div class="review-project">GOOGLE REVIEW</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal-left">
+      <div class="section-eyebrow">GET IN TOUCH</div>
+      <h2 class="section-title light-bg" style="text-align:left;margin-bottom:24px;">Let's Create Something Beautiful</h2>
+      <p style="font-family:'Quattrocento',serif;font-size:16px;color:var(--medium-brown);line-height:1.8;margin-bottom:36px;">Tell us about your space, your vision, your budget. We'll take it from there.</p>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-info-label">STUDIO ADDRESS</div>
+          <div class="contact-info-value">Shikha Décor and Interior, 717/B, 4th Cross Rd,<br>Islampur, Vimanapura, Bengaluru, Karnataka 560017</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-info-label">PHONE / WHATSAPP</div>
+          <div class="contact-info-value">+91 8073439561 <br> +91 9916072325</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-info-label">EMAIL</div>
+          <div class="contact-info-value" style="word-break: break-all;">shikha.decorsandinteriors@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-info-label">STUDIO HOURS</div>
+          <div class="contact-info-value">Mon–Sat: 10am – 7pm</div>
+        </div>
+      </div>
+      <a href="https://wa.me/918073439561" class="wa-btn" target="_blank" rel="noopener">💬 CHAT ON WHATSAPP</a>
+    </div>
+    <div class="contact-form-card reveal-right">
+      <h3>Send Us an Enquiry</h3>
+      <form id="enquiryForm">
+        <div class="form-group">
+          <label for="fname">YOUR NAME</label>
+          <input type="text" id="fname" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="fphone">PHONE NUMBER</label>
+          <input type="tel" id="fphone" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="femail">EMAIL ADDRESS</label>
+          <input type="email" id="femail" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="ftype">TYPE OF PROJECT</label>
+          <select id="ftype" name="project_type" required>
+            <option value="" disabled selected>Select project type</option>
+            <option>Residential Full Home</option>
+            <option>Single Room</option>
+            <option>Commercial / Office</option>
+            <option>Kitchen Only</option>
+            <option>Custom Furniture</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">TELL US ABOUT YOUR SPACE</label>
+          <textarea id="fmsg" name="message" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="fbudget">APPROXIMATE BUDGET</label>
+          <select id="fbudget" name="budget" required>
+            <option value="" disabled selected>Select budget range</option>
+            <option>Under ₹2 Lakhs</option>
+            <option>₹2–5 Lakhs</option>
+            <option>₹5–10 Lakhs</option>
+            <option>₹10–20 Lakhs</option>
+            <option>₹20 Lakhs +</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">SEND ENQUIRY</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-line1">SHIKHA</div>
+      <div class="footer-brand-line2">DÉCOR AND INTERIOR</div>
+      <div class="footer-tagline">Turning blueprints into beautiful lives.</div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/shi_kha_interior/" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75,15.02 15.5,11.75 9.75,8.48" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="footer-social" aria-label="Pinterest">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.25 2.67 7.9 6.44 9.34-.09-.78-.17-1.99.04-2.85.18-.78 1.17-4.97 1.17-4.97s-.3-.6-.3-1.48c0-1.39.8-2.43 1.8-2.43.85 0 1.26.64 1.26 1.4 0 .86-.54 2.14-.82 3.33-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.87 3.14-4.58 0-2.4-1.72-4.07-4.18-4.07-2.85 0-4.52 2.13-4.52 4.34 0 .86.33 1.78.74 2.28.08.1.09.19.07.29l-.28 1.12c-.04.18-.15.22-.34.13-1.24-.58-2.01-2.38-2.01-3.83 0-3.12 2.26-5.98 6.53-5.98 3.43 0 6.08 2.44 6.08 5.7 0 3.4-2.15 6.14-5.12 6.14-1 0-1.94-.52-2.26-1.13l-.62 2.35c-.22.87-.83 1.96-1.24 2.62.93.29 1.92.44 2.95.44 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">QUICK LINKS</div>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">SERVICES</div>
+      <a href="#services">Residential</a>
+      <a href="#services">Commercial</a>
+      <a href="#services">Furniture</a>
+      <a href="#services">3D Visualization</a>
+      <a href="#services">Renovation</a>
+      <a href="#services">Consultation</a>
+    </div>
+   <div class="footer-col">
+      <div class="footer-col-title">CONTACT</div>
+      <p>Vimanapura, Bengaluru, Karnataka 560017</p>
+      <p>+91 8073439561 <br> +91 9916072325</p>
+      <a href="mailto:shikha.decorsandinteriors@gmail.com" style="word-break: break-all;">shikha.decorsandinteriors@gmail.com</a>
+      <p>Mon–Sat: 10am–7pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SHIKHA DÉCOR AND INTERIOR. ALL RIGHTS RESERVED.</span>
+    <span>BENGALURU, KARNATAKA</span>
+  </div>
+</footer>
+
+<!-- ═══ MOBILE WHATSAPP FLOAT ═══ -->
+<a href="https://wa.me/918073439561" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════════════════════════════════
+   1. BLUEPRINT CANVAS ANIMATION
+   ═══════════════════════════════════════ */
+var canvas = document.getElementById('blueprintCanvas');
+var ctx = canvas.getContext('2d');
+var label = document.getElementById('blueprintLabel');
+var overlay = document.getElementById('introOverlay');
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+var lineColor = 'rgba(211,163,118,0.55)';
+ctx.strokeStyle = lineColor;
+ctx.lineWidth = 1.2;
+ctx.lineCap = 'round';
+
+function drawRectCW(cx, cy, rw, rh, p){
+  var perimeter = 2 * (rw + rh);
+  var drawn = p * perimeter;
+  ctx.beginPath();
+  ctx.moveTo(cx - rw/2, cy - rh/2);
+  if(drawn <= rw){
+    ctx.lineTo(cx - rw/2 + drawn, cy - rh/2);
+  } else if(drawn <= rw + rh){
+    ctx.lineTo(cx + rw/2, cy - rh/2);
+    ctx.lineTo(cx + rw/2, cy - rh/2 + (drawn - rw));
+  } else if(drawn <= 2*rw + rh){
+    ctx.lineTo(cx + rw/2, cy - rh/2);
+    ctx.lineTo(cx + rw/2, cy + rh/2);
+    ctx.lineTo(cx + rw/2 - (drawn - rw - rh), cy + rh/2);
+  } else {
+    ctx.lineTo(cx + rw/2, cy - rh/2);
+    ctx.lineTo(cx + rw/2, cy + rh/2);
+    ctx.lineTo(cx - rw/2, cy + rh/2);
+    ctx.lineTo(cx - rw/2, cy + rh/2 - (drawn - 2*rw - rh));
+  }
+  ctx.stroke();
+}
+
+var lines = [
+  {start:300, dur:1500, draw:function(w,h,p){
+    ctx.beginPath(); ctx.moveTo(0, h*0.15); ctx.lineTo(w*p, h*0.15); ctx.stroke();
+  }},
+  {start:600, dur:1200, draw:function(w,h,p){
+    ctx.beginPath(); ctx.moveTo(w*0.20, 0); ctx.lineTo(w*0.20, h*p); ctx.stroke();
+  }},
+  {start:1000, dur:1500, draw:function(w,h,p){
+    drawRectCW(w*0.50, h*0.50, w*0.40, h*0.45, p);
+  }},
+  {start:1800, dur:1000, draw:function(w,h,p){
+    drawRectCW(w*0.50, h*0.50, w*0.18, h*0.20, p);
+  }},
+  {start:2200, dur:800, draw:function(w,h,p){
+    var cx = w*0.50, ry = h*0.50;
+    var rw = w*0.18, rh = h*0.20;
+    ctx.beginPath(); ctx.moveTo(cx - rw/4, ry - rh/2); ctx.lineTo(cx - rw/4, ry - rh/2 - h*0.12*p); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + rw/4, ry - rh/2); ctx.lineTo(cx + rw/4, ry - rh/2 - h*0.12*p); ctx.stroke();
+  }},
+  {start:2600, dur:800, draw:function(w,h,p){
+    var len = Math.min(w,h)*0.12*p;
+    ctx.beginPath(); ctx.moveTo(w*0.05, h*0.05); ctx.lineTo(w*0.05+len, h*0.05+len); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w*0.95, h*0.05); ctx.lineTo(w*0.95-len, h*0.05+len); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w*0.05, h*0.95); ctx.lineTo(w*0.05+len, h*0.95-len); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w*0.95, h*0.95); ctx.lineTo(w*0.95-len, h*0.95-len); ctx.stroke();
+  }}
+];
+
+var blueprintStart = null;
+var blueprintDone = false;
+
+function animateBlueprint(ts){
+  if(!blueprintStart) blueprintStart = ts;
+  var elapsed = ts - blueprintStart;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = lineColor;
+  ctx.lineWidth = 1.2;
+  ctx.lineCap = 'round';
+  for(var i = 0; i < lines.length; i++){
+    var l = lines[i];
+    if(elapsed >= l.start){
+      var p = Math.min(1, (elapsed - l.start) / l.dur);
+      l.draw(canvas.width, canvas.height, p);
+    }
+  }
+  if(elapsed >= 2500 && !label.classList.contains('show')){
+    label.classList.add('show');
+  }
+  if(elapsed < 4000 && !blueprintDone){
+    requestAnimationFrame(animateBlueprint);
+  }
+}
+requestAnimationFrame(animateBlueprint);
+
+/* ═══════════════════════════════════════
+   2. CURTAIN REVEAL
+   ═══════════════════════════════════════ */
+var cL = document.getElementById('curtainLeft');
+var cR = document.getElementById('curtainRight');
+
+setTimeout(function(){
+  overlay.style.transition = 'opacity 0.4s ease';
+  overlay.style.opacity = '0';
+  cL.classList.add('slide-in');
+  cR.classList.add('slide-in');
+}, 4000);
+
+setTimeout(function(){
+  cL.classList.remove('slide-in');
+  cR.classList.remove('slide-in');
+  cL.classList.add('slide-out');
+  cR.classList.add('slide-out');
+}, 4800);
+
+/* ═══════════════════════════════════════
+   3. HERO REVEAL SEQUENCE
+   ═══════════════════════════════════════ */
+var navbar = document.getElementById('navbar');
+var heroEyebrow = document.getElementById('heroEyebrow');
+var heroHeadline = document.getElementById('heroHeadline');
+var heroSubtext = document.getElementById('heroSubtext');
+var heroButtons = document.getElementById('heroButtons');
+var scrollIndicator = document.getElementById('scrollIndicator');
+
+// Logo fade-in at 5.2s
+setTimeout(function(){
+  navbar.classList.add('visible');
+  heroEyebrow.style.transition = 'opacity 0.9s ease';
+  heroEyebrow.style.opacity = '1';
+}, 5200);
+
+// Typewriter at 5.8s
+var typeText = 'Spaces That Tell Your Story';
+var typeIdx = 0;
+var typeInterval;
+
+setTimeout(function(){
+  typeInterval = setInterval(function(){
+    if(typeIdx < typeText.length){
+      heroHeadline.textContent += typeText.charAt(typeIdx);
+      typeIdx++;
+    } else {
+      clearInterval(typeInterval);
+      // Add blinking cursor
+      var cursor = document.createElement('span');
+      cursor.id = 'typeCursor';
+      cursor.style.cssText = 'color:var(--warm-tan);animation:cursorBlink 0.5s step-end infinite;margin-left:2px;';
+      cursor.textContent = '|';
+      heroHeadline.appendChild(cursor);
+      // Blink 3 times then remove
+      setTimeout(function(){
+        var cur = document.getElementById('typeCursor');
+        if(cur) cur.remove();
+      }, 1500);
+    }
+  }, 55);
+}, 5800);
+
+// Add cursor blink keyframe
+var styleSheet = document.createElement('style');
+styleSheet.textContent = '@keyframes cursorBlink{0%,100%{opacity:1;}50%{opacity:0;}}';
+document.head.appendChild(styleSheet);
+
+// Sequential fade-in at 6.5s
+setTimeout(function(){
+  heroSubtext.style.transition = 'opacity 0.6s ease';
+  heroSubtext.style.opacity = '1';
+}, 6500);
+setTimeout(function(){
+  heroButtons.style.transition = 'opacity 0.6s ease';
+  heroButtons.style.opacity = '1';
+}, 6620);
+setTimeout(function(){
+  scrollIndicator.style.transition = 'opacity 0.6s ease';
+  scrollIndicator.style.opacity = '1';
+  var hero3D = document.getElementById('hero3DLogo');
+  if(hero3D) {
+    hero3D.style.transition = 'opacity 0.6s ease';
+    hero3D.style.opacity = '1';
+  }
+}, 6740);
+// Cleanup at 7s
+setTimeout(function(){
+  if(overlay.parentNode) overlay.parentNode.removeChild(overlay);
+}, 7000);
+setTimeout(function(){
+  cL.style.pointerEvents = 'none';
+  cR.style.pointerEvents = 'none';
+  if(cL.parentNode) cL.parentNode.removeChild(cL);
+  if(cR.parentNode) cR.parentNode.removeChild(cR);
+}, 7500);
+
+/* ═══════════════════════════════════════
+   4. NAV SCROLL HANDLER
+   ═══════════════════════════════════════ */
+var lastScroll = 0;
+window.addEventListener('scroll', function(){
+  var st = window.pageYOffset || document.documentElement.scrollTop;
+  if(st > 80){
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+  lastScroll = st;
+}, {passive: true});
+
+/* ═══════════════════════════════════════
+   5. MOBILE MENU
+   ═══════════════════════════════════════ */
+var hamburger = document.getElementById('hamburger');
+var mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', function(){
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+var mobileLinks = mobileMenu.querySelectorAll('a');
+for(var ml = 0; ml < mobileLinks.length; ml++){
+  mobileLinks[ml].addEventListener('click', function(){
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+}
+
+/* ═══════════════════════════════════════
+   6. PORTFOLIO FILTER
+   ═══════════════════════════════════════ */
+var chips = document.querySelectorAll('.chip');
+var cards = document.querySelectorAll('.project-card');
+
+for(var c = 0; c < chips.length; c++){
+  chips[c].addEventListener('click', function(){
+    for(var j = 0; j < chips.length; j++) chips[j].classList.remove('active');
+    this.classList.add('active');
+    var filter = this.getAttribute('data-filter');
+    for(var k = 0; k < cards.length; k++){
+      if(filter === 'all' || cards[k].getAttribute('data-category') === filter){
+        cards[k].classList.remove('hidden');
+      } else {
+        cards[k].classList.add('hidden');
+      }
+    }
+  });
+}
+
+/* ═══════════════════════════════════════
+   7. STATS COUNTER ANIMATION
+   ═══════════════════════════════════════ */
+function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+
+function animateCounter(el){
+  var target = parseInt(el.getAttribute('data-target'), 10);
+  var suffix = el.getAttribute('data-suffix') || '';
+  var duration = 2000;
+  var start = null;
+
+  function step(ts){
+    if(!start) start = ts;
+    var elapsed = ts - start;
+    var progress = Math.min(elapsed / duration, 1);
+    var easedProgress = easeOutCubic(progress);
+    var current = Math.round(easedProgress * target);
+    el.textContent = current + suffix;
+    if(progress < 1){
+      requestAnimationFrame(step);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+/* ═══════════════════════════════════════
+   8. SCROLL REVEAL (IntersectionObserver)
+   ═══════════════════════════════════════ */
+var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+var statsSection = document.getElementById('stats');
+var statsCounted = false;
+
+var revealObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+
+      // Stagger children if they are in a grid
+      var parent = entry.target.parentElement;
+      if(parent){
+        var siblings = parent.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        for(var s = 0; s < siblings.length; s++){
+          siblings[s].style.transitionDelay = (s * 0.08) + 's';
+        }
+      }
+
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+
+for(var r = 0; r < revealEls.length; r++){
+  revealObserver.observe(revealEls[r]);
+}
+
+// Stats counter observer
+var statsObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting && !statsCounted){
+      statsCounted = true;
+      var nums = statsSection.querySelectorAll('.stat-number');
+      for(var n = 0; n < nums.length; n++){
+        animateCounter(nums[n]);
+      }
+      // Also reveal stat elements
+      var statEls = statsSection.querySelectorAll('.stat');
+      for(var se = 0; se < statEls.length; se++){
+        statEls[se].classList.add('visible');
+        statEls[se].style.transitionDelay = (se * 0.1) + 's';
+      }
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.5});
+
+statsObserver.observe(statsSection);
+
+/* ═══════════════════════════════════════
+   9. CUSTOM CURSOR
+   ═══════════════════════════════════════ */
+var cursorDot = document.getElementById('cursorDot');
+var cursorRing = document.getElementById('cursorRing');
+var viewText = cursorRing.querySelector('.view-text');
+var mouseX = -100, mouseY = -100;
+var ringX = -100, ringY = -100;
+var cursorVisible = false;
+
+var interactiveSelectors = 'a, button, .project-card, .service-card, .chip, .process-card, .review-card, input, select, textarea';
+var projectCardSelector = '.project-card';
+
+document.addEventListener('mousemove', function(e){
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  if(!cursorVisible){
+    cursorVisible = true;
+    cursorDot.style.opacity = '1';
+    cursorRing.style.opacity = '1';
+  }
+});
+
+document.addEventListener('mouseleave', function(){
+  cursorVisible = false;
+  cursorDot.style.opacity = '0';
+  cursorRing.style.opacity = '0';
+});
+
+// Hover detection
+document.addEventListener('mouseover', function(e){
+  if(e.target.closest(interactiveSelectors)){
+    cursorDot.classList.add('hovering');
+    cursorRing.classList.add('hovering');
+    if(e.target.closest(projectCardSelector)){
+      cursorRing.classList.add('view-hover');
+      cursorRing.classList.remove('hovering');
+    }
+  }
+});
+document.addEventListener('mouseout', function(e){
+  if(e.target.closest(interactiveSelectors)){
+    cursorDot.classList.remove('hovering');
+    cursorRing.classList.remove('hovering');
+    cursorRing.classList.remove('view-hover');
+  }
+});
+
+// Lerp animation loop for cursor ring
+function cursorLoop(){
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(cursorLoop);
+}
+requestAnimationFrame(cursorLoop);
+
+/* ═══════════════════════════════════════
+   10. FORM HANDLER
+   ═══════════════════════════════════════ */
+var form = document.getElementById('enquiryForm');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  form.innerHTML = '<div class="form-success"><p>Thank you! We\'ll be in touch within 24 hours.</p></div>';
+});
+
+/* ═══════════════════════════════════════
+   11. SMOOTH SCROLL OFFSET FOR NAV LINKS
+   ═══════════════════════════════════════ */
+var navAnchors = document.querySelectorAll('.nav-links a, .hero-buttons a');
+for(var a = 0; a < navAnchors.length; a++){
+  navAnchors[a].addEventListener('click', function(e){
+    var href = this.getAttribute('href');
+    if(href && href.charAt(0) === '#'){
+      e.preventDefault();
+      var target = document.querySelector(href);
+      if(target){
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 72;
+        window.scrollTo({top: y, behavior: 'smooth'});
+      }
+    }
+  });
+}
+
+})();
+</script>
+</body>
+</html>
